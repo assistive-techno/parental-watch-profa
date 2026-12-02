@@ -1,0 +1,22 @@
+# ==========================================
+# GLOBAL & ENVIRONMENT
+# ==========================================
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.log
+
+# ==========================================
+# MOBILE APP (Android / Java / Kotlin)
+# ==========================================
+*.iml
+.gradle/
+**/local.properties
+.idea/
+**/build/
+**/captures/
+.externalNativeBuild/
+.cxx/
+*.jks
+*.keystore
