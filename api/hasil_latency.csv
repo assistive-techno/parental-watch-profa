@@ -1,0 +1,12 @@
+type,text,label,confidence,avg_ms,min_ms,max_ms,repeat
+single,aplikasi ini bagus sekali,pujian,0.9877256751060486,81.8,71.27,188.08,30
+single,terima kasih banyak,pujian,0.9867551922798157,76.77,69.92,103.8,30
+single,saya suka aplikasi ini,pujian,0.9872679114341736,75.78,70.7,83.43,30
+single,produk yang sangat membantu,pujian,0.9872095584869385,80.95,71.42,204.11,30
+single,kualitas bagus dan cepat,pujian,0.9877250790596008,78.2,70.33,132.81,30
+single,goblok banget sih,kasar,0.9918249249458313,83.96,71.72,318.6,30
+single,anjing lo,kasar,0.9904699325561523,75.02,69.21,80.92,30
+single,brengsek,kasar,0.9857891201972961,84.37,70.51,309.15,30
+single,bodoh amat,kasar,0.986187219619751,75.54,69.44,80.5,30
+single,tolol banget aplikasinya,kasar,0.9919621348381042,76.73,72.05,87.21,30
+batch,[40 comments],batch,0,257.94,79.42,3500.07,30
