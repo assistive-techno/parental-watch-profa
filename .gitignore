@@ -8,6 +8,33 @@ Thumbs.db
 *.log
 
 # ==========================================
+# PYTHON / API
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+
+# API model files
+/api/Model/
+/api/Model_New/
+/api/RIll_model/
+
+# IDE
+.vscode/
+*.swp
+*.swo
+*~
+
+# Docker
+/api/docker-compose.override.yml
+
+# ==========================================
 # MOBILE APP (Android / Java / Kotlin)
 # ==========================================
 *.iml
