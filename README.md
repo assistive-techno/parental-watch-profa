@@ -8,7 +8,7 @@ The core model is **IndoBERTweet + BiLSTM**, served through a FastAPI endpoint a
 
 ```text
 .
-├── machine-learning/   # Training notebook and dataset
+├── model/   # Training notebook and dataset
 ├── api/                # FastAPI inference server
 └── mobile-app/         # Android app (Kotlin / Jetpack Compose)
 ```
@@ -17,9 +17,9 @@ The core model is **IndoBERTweet + BiLSTM**, served through a FastAPI endpoint a
 
 ### Machine Learning
 
-`machine-learning/` contains the training notebook and the labeled dataset.
+`model/` contains the training notebook and the labeled dataset.
 
-- **Dataset:** `machine-learning/dataset/dataset_final_merged_20260711_140655_EnglishLabel.csv`
+- **Dataset:** `model/dataset/dataset_final_merged_20260711_140655_EnglishLabel.csv`
   (25,257 Indonesian comments, 5 classes)
 - **Model:** IndoBERTweet backbone + BiLSTM + classification head
 - **Tokenizer:** `indolem/indobertweet-base-uncased`, max length 64
