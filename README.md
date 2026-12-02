@@ -74,7 +74,7 @@ The trained model and tokenizer artifacts are available here:
 **[Download model from Google Drive](https://drive.google.com/drive/folders/11VUsuKW1b8imGlzMyG6qxe7X_MxJ2L-o?usp=drive_link)**
 
 > The label order used at inference must match the order used during training:
-> `kasar`, `pertanyaan`, `pujian`, `permintaan`, `kritik`.
+> `abusive`, `question`, `praise`, `request`, `criticism`.
 
 ## Notes
 
