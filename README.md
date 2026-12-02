@@ -65,8 +65,6 @@ The model is downloaded automatically from Hugging Face at startup if it is not 
 - Falls back to a local keyword classifier when the server is unreachable.
 - Caches results and stores watch history locally (Room).
 
-The API base URL is configured in `mobile-app/app/src/main/java/com/example/parental_watch/network/ApiClient.kt`.
-
 ## Model
 
 The trained model and tokenizer artifacts are available here:

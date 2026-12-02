@@ -1,5 +1,6 @@
 package com.example.parental_watch.network
 
+import com.example.parental_watch.BuildConfig
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
@@ -7,8 +8,9 @@ import java.util.concurrent.TimeUnit
 
 object ApiClient {
 
-    // URL VPS backend classifier
-    private const val BASE_URL = "http://103.30.195.155:8000/"
+    private val BASE_URL: String = BuildConfig.API_BASE_URL.let {
+        if (it.endsWith("/")) it else "$it/"
+    }
 
     // Config client untuk handle timeout inferensi (60 detik)
     private val okHttpClient = OkHttpClient.Builder()

@@ -5,6 +5,34 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+// Read secrets from mobile-app/.env so they are not hardcoded in source.
+// Format: KEY=value, one per line. Blank lines and "#" comments are ignored.
+val envFile = rootProject.file(".env")
+val envVars: Map<String, String> = if (envFile.exists()) {
+    envFile.readLines()
+        .map { it.trim() }
+        .filter { it.isNotEmpty() && !it.startsWith("#") && it.contains("=") }
+        .associate { line ->
+            val key = line.substringBefore("=").trim()
+            val value = line.substringAfter("=").trim()
+                .removeSurrounding("\"")
+                .removeSurrounding("'")
+            key to value
+        }
+} else {
+    emptyMap()
+}
+
+fun envValue(name: String): String = envVars[name] ?: System.getenv(name) ?: ""
+
+val youtubeApiKey = envValue("YOUTUBE_API_KEY")
+if (youtubeApiKey.isBlank()) {
+    logger.warn("WARNING: YOUTUBE_API_KEY is not set. Copy mobile-app/.env.example to mobile-app/.env and fill it in.")
+}
+
+// Backend URL is configuration, not a secret; keep a safe fallback so the app still builds.
+val apiBaseUrl = envValue("API_BASE_URL").ifBlank { "http://103.30.195.155:8000/" }
+
 android {
     namespace = "com.example.parental_watch"
     compileSdk = 35
@@ -17,6 +45,10 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Secrets injected from mobile-app/.env
+        buildConfigField("String", "YOUTUBE_API_KEY", "\"$youtubeApiKey\"")
+        buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
     }
 
     signingConfigs {
@@ -50,6 +82,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
